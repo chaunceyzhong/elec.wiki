@@ -47,5 +47,23 @@
     4. processEngine.getTaskService().assignTask(taskId, null);个人任务分配给组任务：
     5. processEngine.getTaskService().addTaskParticipatingUser(taskId, userId, Participation.CANDIDATE);向组任务添加人
     6. processEngine.getTaskService().removeTaskParticipatingUser(taskId, userId, Participation.CANDIDATE); 向组任务删除人
+#### 负责组（candidate-groups ）
+1. /**设置工作流的角色和用户(建议使用自己项目的，不用工作流)*/
+		```
+                IdentityService identityService = processEngine.getIdentityService();
+		//创建3个用户
+		identityService.createUser("张三", "三", "张");
+		identityService.createUser("李四", "四", "李");
+		identityService.createUser("王五", "五", "王");
+		//创建2个角色`
+		identityService.createGroup("部门经理");
+		identityService.createGroup("总经理");
+		//创建用户和角色的关联`
+		identityService.createMembership("张三", "部门经理");
+		identityService.createMembership("李四", "部门经理");
+		identityService.createMembership("王五", "总经理");
+                ```
+
+
     
 
